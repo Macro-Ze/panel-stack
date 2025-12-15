@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack Panel - Advanced File Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <div class="logo">
+                <i class="fas fa-box-open"></i>
+                <h1>Stack Panel</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-folder"></i> Files</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> Recent</a></li>
+                    <li><a href="#"><i class="fas fa-trash-alt"></i> Trash</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="server-info">
+                <h3>Server Info</h3>
+                <p>CPU: <span id="cpu">Loading...</span></p>
+                <p>RAM: <span id="ram">Loading...</span></p>
+                <p>Disk: <span id="disk">Loading...</span></p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Top Bar -->
+            <header id="top-bar">
+                <div class="breadcrumbs">
+                    <span id="current-path">/</span>
+                </div>
+                <div class="actions">
+                    <button id="refresh-btn" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+                    <button id="upload-btn" title="Upload"><i class="fas fa-upload"></i> Upload</button>
+                    <button id="new-folder-btn" title="New Folder"><i class="fas fa-folder-plus"></i> New Folder</button>
+                    <button id="search-btn" title="Search"><i class="fas fa-search"></i></button>
+                </div>
+            </header>
+
+            <!-- Toolbar -->
+            <div id="toolbar">
+                <div class="toolbar-item">
+                    <button id="select-all"><i class="fas fa-check-double"></i> Select All</button>
+                </div>
+                <div class="toolbar-item">
+                    <button id="download-selected"><i class="fas fa-download"></i> Download</button>
+                </div>
+                <div class="toolbar-item">
+                    <button id="delete-selected"><i class="fas fa-trash"></i> Delete</button>
+                </div>
+                <div class="toolbar-item">
+                    <button id="compress-selected"><i class="fas fa-file-archive"></i> Compress</button>
+                </div>
+                <div class="toolbar-item">
+                    <button id="copy-selected"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+                <div class="toolbar-item">
+                    <button id="move-selected"><i class="fas fa-cut"></i> Move</button>
+                </div>
+            </div>
+
+            <!-- File Browser -->
+            <div id="file-browser">
+                <div id="file-list-header">
+                    <div class="col-icon"></div>
+                    <div class="col-name">Name</div>
+                    <div class="col-size">Size</div>
+                    <div class="col-modified">Modified</div>
+                    <div class="col-actions">Actions</div>
+                </div>
+                <div id="file-list">
+                    <!-- Files will be loaded here dynamically -->
+                    <div class="loading">Loading files...</div>
+                </div>
+            </div>
+
+            <!-- Upload Modal -->
+            <div id="upload-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Upload Files</h3>
+                        <span class="close">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form id="upload-form" enctype="multipart/form-data">
+                            <div class="upload-area" id="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop files here or click to select</p>
+                                <input type="file" id="file-input" name="file" multiple style="display: none;">
+                                <button type="button" id="browse-btn">Browse Files</button>
+                            </div>
+                            <input type="hidden" name="path" id="upload-path" value="/">
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" form="upload-form" id="start-upload">Start Upload</button>
+                        <button class="cancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Folder Modal -->
+            <div id="folder-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Create New Folder</h3>
+                        <span class="close">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form id="folder-form">
+                            <label for="folder-name">Folder Name:</label>
+                            <input type="text" id="folder-name" name="name" required>
+                            <input type="hidden" name="path" id="folder-path" value="/">
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" form="folder-form">Create Folder</button>
+                        <button class="cancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Modal -->
+            <div id="preview-modal" class="modal">
+                <div class="modal-content large">
+                    <div class="modal-header">
+                        <h3 id="preview-title">File Preview</h3>
+                        <span class="close">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <pre id="preview-content"></pre>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="cancel">Close</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Modal (dynamically created by JS) -->
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
